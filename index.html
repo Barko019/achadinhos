@@ -55,7 +55,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 inherit;font-famil
 .lote button{border:0;background:var(--acento);color:#0b0b0c;border-radius:8px;padding:7px 12px;cursor:pointer;font:600 13px system-ui}
 </style></head><body>
 <header><div class="topo"><div class="marca"><div class="avatar"><img src="avatar.jpg" alt=""></div><h1>Achadinhos da Deo<small>posts prontos pra enviar</small></h1></div>
-<div class="info">atualizado 03/12 17:02 · <span id="cont"></span></div>
+<div class="info">atualizado 03/12 17:03 · <span id="cont"></span></div>
 <div class="filtros" id="f"></div><select id="tom" class="fn" title="Tom dos textos"><option value="engracado">😂 Engraçado</option><option value="descontraido">😊 Descontraído</option><option value="serio">🧾 Sério</option><option value="personalizado">✍️ Personalizado</option></select><select id="fn" class="fn"></select><button id="nichos-btn" class="lote-btn">⚙ O que buscar</button><button id="lote-btn" class="lote-btn">🔗 Links em lote</button></div>
 <div id="modelo-box" class="lote" hidden>
  <b>Seu modelo de texto</b> <span class="info">Escreva do seu jeito. Use as palavras entre chaves que o painel troca pelos dados de cada oferta:
@@ -82,22 +82,16 @@ const D=[{"id": "pel:fdd7a12d-bc29-4495-97d2-c2ea454e32ea", "loja": "Mercado Liv
 const ENV=JSON.parse(localStorage.getItem("achadinhos_enviados")||"{}");
 const LINKS=JSON.parse(localStorage.getItem("achadinhos_links")||"{}");
 let TOM=localStorage.getItem("achadinhos_tom")||"engracado";
-const MODELO_PADRAO="✨ *{produto}*
-
-De ~{preco_antigo}~ por *{preco}* ({desconto} OFF)
-🎟️ Cupom: {cupom}
-
-👉 {link}";
+const NL=String.fromCharCode(10);
+const MODELO_PADRAO=["✨ *{produto}*","","De ~{preco_antigo}~ por *{preco}* ({desconto} OFF)","🎟️ Cupom: {cupom}","","👉 {link}"].join(NL);
 let MODELO=localStorage.getItem("achadinhos_modelo")||MODELO_PADRAO;
 const VER={};
-function viaModelo(d){const m={produto:d.titulo,preco:d.preco,preco_antigo:d.antigo||d.preco,desconto:d.desconto?d.desconto+"%":"",cupom:d.cupom||"",vendedor:d.vendedor||"",link:d.link};
+function viaModelo(d){const m={produto:d.titulo,preco:d.preco,preco_antigo:d.antigo||"",desconto:d.desconto?d.desconto+"%":"",cupom:d.cupom||"",vendedor:d.vendedor||"",link:d.link};
  let t=MODELO.replace(/\{(\w+)\}/g,(x,k)=>k in m?m[k]:x);
- t=t.split("
-").filter(l=>!/(Cupom:\s*$|~\s*~|\(\s*OFF\))/.test(l)).join("
-");
- if(!MODELO.includes("{link}"))t+="
-
-👉 "+d.link;return t}
+ // sem preço antigo / desconto / cupom: limpa só o pedaço vazio, nunca o preço
+ t=t.replace(/De\s*~\s*~\s*por\s*/gi,"Por ").replace(/\s*\(\s*OFF\s*\)/g,"").replace(/~\s*~/g,"");
+ t=t.split(NL).filter(l=>!/Cupom:\s*\**\s*$/.test(l)).join(NL);
+ if(!MODELO.includes("{link}"))t+=NL+NL+"👉 "+d.link;return t}
 function postBase(d){if(TOM=="personalizado")return viaModelo(d);const vs=(d.versoes&&d.versoes[TOM])||[d.post];return vs[(VER[d.id]||0)%vs.length]}
 const postFinal=d=>{const p=postBase(d);return LINKS[d.id]?p.split(d.link).join(LINKS[d.id]):p};
 let filtro="Para enviar";
