@@ -1,44 +1,51 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Achadinhos · painel de posts</title>
+<meta name="robots" content="noindex,nofollow"><title>Achadinhos da Dell</title><link rel="icon" href="avatar.jpg">
 <style>
-:root{--bg:#f6f3ee;--card:#fff;--tinta:#1d1a16;--suave:#6b645a;--linha:#e6dccb;--verde:#0f8a4b;--zap:#25d366;--laranja:#ee4d2d;--amarelo:#ffe600}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tinta);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--linha);padding:14px 20px}
-.topo{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-h1{margin:0;font-size:22px}h1 span{background:var(--amarelo);padding:0 .2em}
-.info{color:var(--suave);font-size:13px}
+:root{--bg:#0b0b0c;--card:#141416;--card2:#1b1b1e;--tinta:#ececec;--suave:#8a8a90;--linha:#26262a;--acento:#f5f5f5;--verde:#3ddc84;--laranja:#ff6a3d;--amarelo:#ffe066}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--tinta);font:15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--linha);padding:14px 20px}
+.topo{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.marca{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;border:1px solid #333;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover;transform:scale(1.14)}
+h1{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em}
+h1 small{display:block;font-size:12px;font-weight:400;color:var(--suave);letter-spacing:0}
+.info{color:var(--suave);font-size:12px}
 .filtros{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-.filtros button{border:1px solid var(--linha);background:var(--card);padding:6px 12px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px}
-.filtros button.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
-main{max-width:1180px;margin:auto;padding:18px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--linha);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.card.enviado{opacity:.55}.card.exp{opacity:.4;filter:grayscale(1)}
+.filtros button{border:1px solid var(--linha);background:transparent;color:var(--suave);padding:6px 12px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px}
+.filtros button:hover{color:var(--tinta)}
+.filtros button.on{background:var(--acento);color:#0b0b0c;border-color:var(--acento)}
+main{max-width:1180px;margin:auto;padding:22px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card.enviado{opacity:.45}.card.exp{opacity:.35;filter:grayscale(1)}
 .foto{position:relative;aspect-ratio:1;background:#fff}.foto img{width:100%;height:100%;object-fit:contain}
-.selo{position:absolute;top:10px;left:10px;background:var(--verde);color:#fff;font-weight:700;padding:3px 9px;border-radius:6px}
-.loja{position:absolute;top:10px;right:10px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--amarelo)}
-.loja.shopee{background:var(--laranja);color:#fff}
-.tag{position:absolute;bottom:10px;left:10px;font-size:12px;background:#1d1a16cc;color:#fff;padding:3px 8px;border-radius:6px}
-.corpo{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.selo{position:absolute;top:10px;left:10px;background:#0b0b0c;color:var(--verde);font-weight:700;font-size:13px;padding:3px 9px;border-radius:6px}
+.loja{position:absolute;top:10px;right:10px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:#0b0b0c;color:var(--amarelo)}
+.loja.shopee{color:var(--laranja)}
+.tag{position:absolute;bottom:10px;left:10px;font-size:12px;background:#0b0b0ccc;color:#fff;padding:3px 8px;border-radius:6px}
+.corpo{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
 .quando{font-size:12px;color:var(--suave)}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 system-ui,sans-serif;margin:0;background:#f9f7f3;border-radius:10px;padding:10px 12px;flex:1}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 inherit;font-family:inherit;margin:0;background:var(--card2);border-radius:10px;padding:12px;flex:1;color:#dcdcdc}
 .acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.acoes button,.acoes a{border:0;border-radius:9px;padding:10px;font:600 14px system-ui;cursor:pointer;text-align:center;text-decoration:none}
-.b-texto{background:var(--zap);color:#073b1c}.b-foto{background:#e8f6ee;color:var(--verde)}
-.b-link{background:#efe7da;color:var(--tinta)}.b-env{background:#efe7da;color:var(--tinta)}
-.card.enviado .b-env{background:var(--tinta);color:#fff}
+.acoes button,.acoes a{border:1px solid var(--linha);border-radius:10px;padding:10px;font:600 13px system-ui;cursor:pointer;text-align:center;text-decoration:none;background:transparent;color:var(--tinta)}
+.acoes button:hover,.acoes a:hover{border-color:#444}
+.b-texto{background:var(--acento)!important;color:#0b0b0c!important;border-color:var(--acento)!important}
+.card.enviado .b-env{background:#2a2a2e;color:var(--verde)}
 .vazio{grid-column:1/-1;text-align:center;color:var(--suave);padding:60px 0}
-.aviso{font-size:12px;color:#b45309}
-.lote-btn{border:0;background:#2d3277;color:#fff;border-radius:99px;padding:7px 14px;cursor:pointer;font:600 13px system-ui}
-.lote{max-width:1180px;margin:12px auto 0;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:14px 16px;font-size:14px}
-.lote textarea{width:100%;font:13px monospace;border:1px solid var(--linha);border-radius:8px;padding:8px}
-.lote button{border:0;background:var(--verde);color:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font:600 13px system-ui}
-.meulink{width:100%;padding:9px 10px;border:2px dashed #f0b36b;border-radius:9px;font:14px system-ui;background:#fffaf2}
-.meulink.opc{border-color:#cfc4b2;background:#fff}
-.meulink.ok{border:2px solid var(--verde);background:#effaf3}
+.aviso{font-size:12px;color:#f0b35a}
+.meulink{width:100%;padding:9px 10px;border:1px dashed #6b5427;border-radius:10px;font:13px system-ui;background:transparent;color:var(--tinta)}
+.meulink.opc{border-color:#333}
+.meulink::placeholder{color:#6d6d73}
+.meulink.ok{border:1px solid var(--verde);background:#12251a}
+.lote-btn{border:1px solid var(--linha);background:transparent;color:var(--tinta);border-radius:99px;padding:6px 13px;cursor:pointer;font:600 13px system-ui}
+.lote{max-width:1180px;margin:12px auto 0;background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:14px 16px;font-size:14px}
+.lote textarea{width:100%;font:13px monospace;border:1px solid var(--linha);border-radius:8px;padding:8px;background:var(--card2);color:var(--tinta)}
+.lote button{border:0;background:var(--acento);color:#0b0b0c;border-radius:8px;padding:7px 12px;cursor:pointer;font:600 13px system-ui}
 </style></head><body>
-<header><div class="topo"><h1>Achadinhos <span>painel</span></h1>
-<div class="info">atualizado 03/12 16:43 · <span id="cont"></span></div>
+<header><div class="topo"><div class="marca"><div class="avatar"><img src="avatar.jpg" alt=""></div><h1>Achadinhos da Dell<small>posts prontos pra enviar</small></h1></div>
+<div class="info">atualizado 03/12 16:49 · <span id="cont"></span></div>
 <div class="filtros" id="f"></div><button id="lote-btn" class="lote-btn">🔗 Links em lote</button></div>
 <div id="lote" class="lote" hidden>
  <b>Gerar links oficiais de uma vez</b> (mostra o card com o nome da afiliada)
