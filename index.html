@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achadinhos · painel de posts</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--tinta:#1d1a16;--suave:#6b645a;--linha:#e6dccb;--verde:#0f8a4b;--zap:#25d366;--laranja:#ee4d2d;--amarelo:#ffe600}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tinta);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--linha);padding:14px 20px}
+.topo{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+h1{margin:0;font-size:22px}h1 span{background:var(--amarelo);padding:0 .2em}
+.info{color:var(--suave);font-size:13px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.filtros button{border:1px solid var(--linha);background:var(--card);padding:6px 12px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px}
+.filtros button.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+main{max-width:1180px;margin:auto;padding:18px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card.enviado{opacity:.55}.card.exp{opacity:.4;filter:grayscale(1)}
+.foto{position:relative;aspect-ratio:1;background:#fff}.foto img{width:100%;height:100%;object-fit:contain}
+.selo{position:absolute;top:10px;left:10px;background:var(--verde);color:#fff;font-weight:700;padding:3px 9px;border-radius:6px}
+.loja{position:absolute;top:10px;right:10px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--amarelo)}
+.loja.shopee{background:var(--laranja);color:#fff}
+.tag{position:absolute;bottom:10px;left:10px;font-size:12px;background:#1d1a16cc;color:#fff;padding:3px 8px;border-radius:6px}
+.corpo{padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.quando{font-size:12px;color:var(--suave)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 system-ui,sans-serif;margin:0;background:#f9f7f3;border-radius:10px;padding:10px 12px;flex:1}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acoes button,.acoes a{border:0;border-radius:9px;padding:10px;font:600 14px system-ui;cursor:pointer;text-align:center;text-decoration:none}
+.b-texto{background:var(--zap);color:#073b1c}.b-foto{background:#e8f6ee;color:var(--verde)}
+.b-link{background:#efe7da;color:var(--tinta)}.b-env{background:#efe7da;color:var(--tinta)}
+.card.enviado .b-env{background:var(--tinta);color:#fff}
+.vazio{grid-column:1/-1;text-align:center;color:var(--suave);padding:60px 0}
+.aviso{font-size:12px;color:#b45309}
+.meulink{width:100%;padding:9px 10px;border:2px dashed #f0b36b;border-radius:9px;font:14px system-ui;background:#fffaf2}
+.meulink.ok{border:2px solid var(--verde);background:#effaf3}
+</style></head><body>
+<header><div class="topo"><h1>Achadinhos <span>painel</span></h1>
+<div class="info">atualizado 03/12 16:14 · <span id="cont"></span></div>
+<div class="filtros" id="f"></div></div></header>
+<main id="m"></main>
+<script>
+const D=[];
+const ENV=JSON.parse(localStorage.getItem("achadinhos_enviados")||"{}");
+const LINKS=JSON.parse(localStorage.getItem("achadinhos_links")||"{}");
+const postFinal=d=>LINKS[d.id]?d.post.split(d.link).join(LINKS[d.id]):d.post;
+let filtro="Para enviar";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function quando(iso){const m=Math.round((Date.now()-new Date(iso))/60000);if(m<60)return`há ${m} min`;const h=Math.round(m/60);return h<24?`há ${h} h`:`há ${Math.round(h/24)} dia(s)`}
+function salvar(){localStorage.setItem("achadinhos_enviados",JSON.stringify(ENV))}
+function filtros(){const ops=["Para enviar","Enviados","Tudo","Mercado Livre","Shopee"];
+ document.getElementById("f").innerHTML=ops.map(o=>`<button class="${o==filtro?"on":""}" data-o="${o}">${o}</button>`).join("");
+ document.querySelectorAll("#f button").forEach(b=>b.onclick=()=>{filtro=b.dataset.o;filtros();lista()})}
+function passa(d){if(filtro=="Para enviar")return !ENV[d.id]&&!d.expirou;if(filtro=="Enviados")return !!ENV[d.id];if(filtro=="Tudo")return true;return d.loja==filtro}
+function lista(){const L=D.filter(passa);
+ document.getElementById("cont").textContent=`${D.filter(d=>!ENV[d.id]&&!d.expirou).length} para enviar`;
+ document.getElementById("m").innerHTML=L.length?L.map(d=>{const i=D.indexOf(d);
+ return `<article class="card ${ENV[d.id]?"enviado":""} ${d.expirou?"exp":""}">
+ <div class="foto">${d.foto?`<img src="${d.foto}" alt="">`:""}${d.desconto?`<span class="selo">-${d.desconto}%</span>`:""}
+ <span class="loja ${d.loja=="Shopee"?"shopee":""}">${esc(d.loja)}</span>${d.expirou?`<span class="tag">expirou</span>`:""}</div>
+ <div class="corpo"><div class="quando">${quando(d.quando)}${d.afiliado||LINKS[d.id]?"":` · <span class="aviso">⚠ falta o seu link</span>`}</div>
+ <pre>${esc(postFinal(d))}</pre>
+ ${d.afiliado?"":`<input class="meulink ${LINKS[d.id]?"ok":""}" data-i="${i}" placeholder="Cole seu link de afiliado aqui" value="${esc(LINKS[d.id]||"")}">`}
+ <div class="acoes"><button class="b-texto" data-a="texto" data-i="${i}">Copiar texto</button>
+ <button class="b-foto" data-a="foto" data-i="${i}">Copiar foto</button>
+ <a class="b-link" href="${esc(d.link)}" target="_blank" rel="noopener">Abrir anúncio</a>
+ <button class="b-env" data-a="env" data-i="${i}">${ENV[d.id]?"✓ Enviado":"Marcar enviado"}</button></div></div></article>`}).join("")
+ :`<div class="vazio">${filtro=="Para enviar"?"Tudo enviado por enquanto 🎉 Novas ofertas chegam a cada 2 h.":"Nada por aqui."}</div>`;
+ document.querySelectorAll(".acoes button").forEach(b=>b.onclick=()=>acao(b));
+ document.querySelectorAll(".meulink").forEach(inp=>inp.onchange=()=>{const d=D[inp.dataset.i];const v=inp.value.trim();
+  if(v)LINKS[d.id]=v;else delete LINKS[d.id];localStorage.setItem("achadinhos_links",JSON.stringify(LINKS));lista()})}
+function ok(b,t){const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1600)}
+async function acao(b){const d=D[b.dataset.i];
+ if(b.dataset.a=="texto"){await navigator.clipboard.writeText(postFinal(d));ok(b,"Copiado ✓")}
+ else if(b.dataset.a=="foto"){try{const img=new Image();img.src=d.foto;await img.decode();
+   const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext("2d").drawImage(img,0,0);
+   const blob=await new Promise(r=>c.toBlob(r,"image/png"));await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);ok(b,"Foto copiada ✓")}
+  catch(e){const a=document.createElement("a");a.href=d.foto;a.download=`achadinho-${d.id}.jpg`;a.click();ok(b,"Foto baixada ✓")}}
+ else if(b.dataset.a=="env"){if(ENV[d.id])delete ENV[d.id];else ENV[d.id]=Date.now();salvar();lista()}}
+filtros();lista();
+</script></body></html>
